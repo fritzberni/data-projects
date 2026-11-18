@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Tab</title>
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="background" class="background" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+  </div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <img src="icons/icon32.png" alt="" width="20" height="20">
+      <span>Stillwater</span>
+    </div>
+    <button id="focus-mode-btn" class="pill-btn" type="button" aria-expanded="false" aria-controls="timer-panel">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="focus-mode-label">Focus mode</span>
+    </button>
+  </header>
+
+  <main class="center">
+    <h1 id="clock" class="clock">--:--</h1>
+    <p class="greeting">
+      <span id="greeting-text">Hello</span>, <span id="name" class="name" title="Double-click to change your name">friend</span>.
+    </p>
+
+    <section id="focus-ask" class="focus-ask">
+      <label for="focus-input">What is your main focus today?</label>
+      <input id="focus-input" type="text" maxlength="120" autocomplete="off" spellcheck="false">
+    </section>
+
+    <section id="focus-show" class="focus-show hidden">
+      <p class="focus-heading">Today</p>
+      <div class="focus-row">
+        <input id="focus-check" type="checkbox" aria-label="Mark focus as done">
+        <span id="focus-text" class="focus-text"></span>
+        <button id="focus-clear" class="icon-btn" type="button" title="Clear focus" aria-label="Clear focus">&times;</button>
+      </div>
+      <p id="focus-praise" class="focus-praise hidden">Well done. Enjoy the rest of your day.</p>
+    </section>
+
+    <section id="timer-panel" class="timer-panel hidden" aria-label="Focus timer">
+      <p id="timer-display" class="timer-display">25:00</p>
+      <div class="timer-controls">
+        <button id="timer-start" class="pill-btn solid" type="button">Start</button>
+        <button id="timer-pause" class="pill-btn" type="button">Pause</button>
+        <button id="timer-reset" class="pill-btn" type="button">Reset</button>
+      </div>
+      <p id="timer-status" class="timer-status">25 minute focus session</p>
+    </section>
+  </main>
+
+  <footer class="bottom-bar">
+    <div class="bottom-spacer"></div>
+    <figure class="quote">
+      <blockquote id="quote-text"></blockquote>
+      <figcaption id="quote-author"></figcaption>
+    </figure>
+    <div class="todo-corner">
+      <button id="todo-toggle" class="todo-toggle" type="button" aria-expanded="false" aria-controls="todo-panel">
+        Todo <span id="todo-count" class="todo-count"></span>
+      </button>
+    </div>
+  </footer>
+
+  <aside id="todo-panel" class="todo-panel hidden" aria-label="To-do list">
+    <div class="todo-header">
+      <h2>Today</h2>
+      <button id="todo-clear-done" class="link-btn" type="button">Clear done</button>
+    </div>
+    <ul id="todo-list" class="todo-list"></ul>
+    <p id="todo-empty" class="todo-empty">Nothing here yet. Add your first to-do.</p>
+    <form id="todo-form" class="todo-form">
+      <input id="todo-input" type="text" placeholder="New to-do" maxlength="200" autocomplete="off">
+    </form>
+  </aside>
+
+  <script src="quotes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
