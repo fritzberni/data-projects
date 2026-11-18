@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Episodes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>TV Episodes</h1>
+    <div class="searchbar">
+      <select id="mode" aria-label="Search for">
+        <option value="shows">Shows</option>
+        <option value="people">Actors</option>
+      </select>
+      <input id="search" type="search" placeholder="Type a show name and press Enter" autofocus>
+    </div>
+    <p id="status" role="status"></p>
+    <ul id="matches"></ul>
+    <article id="show" hidden></article>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

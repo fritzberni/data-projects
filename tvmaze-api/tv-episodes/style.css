@@ -1,0 +1,189 @@
+body {
+  font-family: system-ui, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  margin: 0;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.searchbar {
+  display: flex;
+  gap: 0.5rem;
+}
+
+select {
+  font: inherit;
+  padding: 0 0.5rem;
+  border: 1px solid #c7c7cc;
+  border-radius: 8px;
+  background: #fff;
+}
+
+input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  border: 1px solid #c7c7cc;
+  border-radius: 8px;
+}
+
+#status {
+  min-height: 1.5rem;
+  color: #555;
+}
+
+#status.error {
+  color: #b00020;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+section {
+  background: #fff;
+  border-radius: 8px;
+  padding: 0.5rem 1rem 1rem;
+  margin-bottom: 1rem;
+}
+
+h2 {
+  font-size: 1.2rem;
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 1.2rem 0 0.4rem;
+}
+
+.muted {
+  color: #777;
+  font-weight: normal;
+  font-size: 0.9rem;
+}
+
+/* search matches */
+.match {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  background: #fff;
+  border: 1px solid #e0e0e5;
+  border-radius: 8px;
+  padding: 0.5rem;
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+}
+
+.match:hover {
+  border-color: #888;
+}
+
+.thumb {
+  width: 50px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e6e6ea;
+  color: #777;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+/* show page */
+.back {
+  font: inherit;
+  background: none;
+  border: none;
+  color: #0a58ca;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 1rem;
+}
+
+.details {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding-top: 1rem;
+}
+
+.poster {
+  width: 150px;
+  min-height: 210px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.details h2 {
+  margin-top: 0;
+}
+
+.facts {
+  color: #555;
+}
+
+.next {
+  background: #eaf2ff;
+  padding-top: 1rem;
+}
+
+.cast {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.progress {
+  font-weight: 600;
+}
+
+.episodes li {
+  border-top: 1px solid #eee;
+}
+
+.episodes label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+
+.code {
+  display: inline-block;
+  width: 3rem;
+  color: #777;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 520px) {
+  .details {
+    flex-direction: column;
+  }
+}
