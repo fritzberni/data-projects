@@ -426,3 +426,15 @@ h3 {
     transition: none !important;
   }
 }
+
+/* Credit line for the TVmaze data (required by their licence) */
+.credit {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 24px 16px 32px;
+}
+
+.credit a {
+  color: inherit;
+}
