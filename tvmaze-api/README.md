@@ -105,11 +105,12 @@ Opening an HTML file by hand is not obvious for everyone, so we added `start.com
 - There are no user accounts, favourites list or notifications for new episodes.
 
 **Assistance**
-- This project was built with help from **Claude** (Anthropic's AI assistant, model Claude Sonnet 5.5). Claude wrote large parts of the code from our instructions, and those commits are marked "Co-Authored-By: Claude".
+- This project was built with help from **Claude** (Anthropic's AI assistant). The app itself was written with Claude Sonnet 5.5, and the publication fixes (README, license, credit, screenshots) with Claude Opus 5.5 in Claude Code. Claude wrote large parts of the code from our instructions, and those commits are marked "Co-Authored-By: Claude".
 - We first used Claude in the browser and later **Claude Code** in the terminal. Claude Code also ran the publication audit for this assignment (see `AUDIT.md`).
 - We used the official [TVmaze API documentation](https://www.tvmaze.com/api). No other tutorials, libraries or external code were used.
 
 ## Credits and license
 
 - TV data and images are provided by [TVmaze](https://www.tvmaze.com) under the [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) license. The app shows this credit at the bottom of the page.
+- Show posters in the screenshots are loaded from TVmaze and belong to their respective rights holders.
 - The code is licensed under the [MIT License](LICENSE).
