@@ -70,6 +70,30 @@ tv-episodes/
 docs/             Screenshots for this README
 ```
 
+## Learning
+
+**Working with Claude Code and Git**
+- **Challenge:** At the start I built the projects by chatting with Claude in the browser and copying code back and forth into files by hand. This was slow, and it was hard to keep my files and our shared GitHub repository up to date.
+- **How I approached it:** I set up Claude Code in my terminal and logged into GitHub from the command line. That let the assistant work directly in the project folder, and I could commit and push changes from the same place instead of uploading files manually.
+- **What I learned:** How I work with the tools matters as much as the code. Working inside the actual project folder with Git made it much easier to see the whole project, track what changed, and run checks like the publication audit for this assignment.
+
+**Sending several API requests at the same time**
+Opening a show needs three pieces of data: the show details, the cast and the episode list. None of these requests depends on the others, so the app sends all three at once with `Promise.all` and waits until all have arrived. I learned that this makes the page load noticeably faster than asking for them one after another.
+
+**Old results overwriting new ones**
+- **Challenge:** If you search twice quickly, the answer to the first search can arrive *after* the second one. The old results would then replace the new ones on the screen.
+- **How we approached it:** Every request gets a number from a counter (`requestId`). When an answer comes back, the app checks whether it still belongs to the newest request, and ignores it if not.
+- **What I learned:** Requests over the internet don't always come back in the order they were sent, and an app has to handle that.
+
+**Saving watched episodes in the browser**
+The watched checkboxes are saved with `localStorage`, a small storage area every browser gives a website. The app stores the IDs of the watched episodes per show, so the ticks are still there after a reload, without any database or account. I learned how easy simple saving can be, and also its limits: the data only lives in that one browser.
+
+**Improving the design step by step**
+The first version focused on getting the features working. A later commit restyled the whole page with poster cards for search results, a large header for each show, styled episode rows and checkboxes, and a dark mode. I learned that it helps to get the features working first and then improve the design in a separate step, so a design change can't break the logic.
+
+**Making the app easy to start**
+Opening an HTML file by hand is not obvious for everyone, so we added `start.command`, a three-line script that opens the app in the default browser when you double-click it on a Mac. I learned that a small launcher makes a project much easier for others to try, and that it needs a fallback for Windows and Linux users, which is now explained under Setup.
+
 ## Limitations and assistance
 
 **Limitations and incomplete features**
