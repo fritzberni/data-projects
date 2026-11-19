@@ -66,6 +66,24 @@ docs/           Screenshot for this README
 - `alarms` lets the timer finish on time even when the tab is closed.
 - `notifications` shows the "Focus session complete" message.
 
+## Learning
+
+**Working with Claude Code and Git**
+- **Challenge:** At the start I built my projects by chatting with Claude in the browser and copying code back and forth into files by hand. This was slow, and it was hard to keep my files and GitHub up to date.
+- **How I approached it:** For this extension I set up Claude Code in my terminal and logged into GitHub from the command line. That let the assistant work directly in the project folder, and I could commit and push changes from the same place instead of uploading files by hand.
+- **What I learned:** How I work with the tools matters as much as the code. Working inside the actual project folder with Git made it much easier to see the whole project, track what changed, and run checks like the publication audit for this assignment.
+
+**Changing the page with the time of day**
+The background gradient and the greeting both read the computer's clock. Morning, afternoon, evening and night each get their own colours, and the greeting switches between "Good morning", "Good afternoon" and "Good evening". I learned that one simple value, the current hour, can drive several parts of the design, so the page feels different through the day without any extra data.
+
+**A new quote every day, without the internet**
+The quotes are stored in the extension itself. The quote for today is picked from the date: the number of days since 1 January 1970, divided by the number of quotes, with the remainder used as the position in the list. That means the quote stays the same all day, changes at midnight, and needs no server or internet connection. I learned that a simple calculation can replace a database or an API for small things like this.
+
+**Testing with "Load unpacked" before committing**
+- **Challenge:** An extension can't simply be opened as a web page, because it uses Chrome features like storage and alarms.
+- **How I approached it:** I turned on Developer mode in `chrome://extensions`, loaded the project folder with **Load unpacked**, and tested the new tab, the to-do list and the timer myself. Only once everything worked did I commit and push it.
+- **What I learned:** How to install and test my own extension, and the habit of testing before saving a version to GitHub.
+
 ## Limitations and assistance
 
 **Limitations and incomplete features**
