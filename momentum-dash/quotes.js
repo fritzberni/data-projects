@@ -1,4 +1,4 @@
-// A local collection of public-domain and classic quotes and proverbs.
+// A local collection of short, attributed quotes and proverbs.
 // One is shown per day; the same quote stays for the whole day.
 const QUOTES = [
   { text: "Well begun is half done.", author: "Aristotle" },
