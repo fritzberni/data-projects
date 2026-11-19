@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Packaged extension files (a .pem is the private signing key)
+*.zip
+*.crx
+*.pem
