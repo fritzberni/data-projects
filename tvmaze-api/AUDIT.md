@@ -53,7 +53,14 @@ Each fix is its own commit:
 
 ## Round 2 results (25 November 2026)
 
-Pending: round 2 runs after the fixes above.
+- **Secrets and personal data:** none found in the 10 tracked files or in this folder's history. Every commit uses a GitHub noreply address.
+- **Screenshots:** they show only the app, with no browser bars or personal data.
+- **README:** covers all required sections, and its claims match `app.js`.
+- **Confirmed issues, fixed:**
+  - A duplicate branch file created by iCloud sync inside the repository's local `.git` folder. It was local-only and contained no data. Deleted.
+  - This section was still marked "pending". It is now filled in.
+- **Possible concerns, no action:** author credit and poster rights (see round 1).
+- **Optional ideas, not done:** a `<noscript>` message and a meta description in `index.html`.
 
 ## Remaining limitations
 
