@@ -53,7 +53,14 @@ Each fix is its own commit:
 
 ## Round 2 results (25 November 2026)
 
-Pending: round 2 runs after the fixes above.
+- **Secrets and personal data:** none found in the 15 tracked files or in this folder's history. Every commit uses a GitHub noreply address, and no real name appears in the files or the history.
+- **Images:** the screenshot and icons contain no metadata.
+- **README:** covers all required sections, and its claims match the code.
+- **Confirmed issues, fixed:**
+  - A duplicate branch file created by iCloud sync inside the repository's local `.git` folder. It was local-only and contained no data. Deleted.
+  - This section was still marked "pending". It is now filled in.
+- **Possible concerns, no action:** the product name "Momentum Dash" and quote attributions (see round 1). Old pre-rewrite commits in the local Git cache were cleared before publishing.
+- **Optional ideas, not done:** a minimum Chrome version in `manifest.json`, and a README note that clearing extension data deletes the saved data.
 
 ## Remaining limitations
 
