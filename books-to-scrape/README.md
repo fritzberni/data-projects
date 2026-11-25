@@ -122,8 +122,8 @@ Other commands:
 ### 1. Install dependencies
 
 ```bash
-git clone https://github.com/maxxeickhoff-eng/Scraper.git
-cd Scraper
+git clone https://github.com/fritzberni/data-projects.git
+cd data-projects/books-to-scrape
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
@@ -164,20 +164,26 @@ Then open `index.html`.
 
 ## Learning
 
-**What I learned:**
+**Working with Claude Code and Git**
+- **Challenge:** At the start I built the projects by chatting with Claude in the browser and copying code back and forth into files by hand. This was slow, and it was hard to keep my files and our shared GitHub repository up to date.
+- **How I approached it:** I set up Claude Code in my terminal and logged into GitHub from the command line. That let the assistant work directly in the project folder, and I could commit and push changes from the same place instead of uploading files manually.
+- **What I learned:** How I work with the tools matters as much as the code. Working inside the actual project folder with Git made it much easier to see the whole project, track what changed and who changed it, and run checks like the publication audit for this assignment.
 
-- **Web scraping:** how to read a site's HTML structure in the browser's developer tools and turn it into selectors. Data isn't always in the visible text: the rating is hidden in a CSS class, and the full title is in an attribute.
-- **Pagination:** following the "next" link is more robust than hard-coding 50 page URLs, because it keeps working if the number of pages changes.
-- **Database design:** choosing proper column types, and using a unique column plus upsert so a scraper can run repeatedly without creating duplicates.
-- **Secrets:** they belong in a `.env` file that is ignored by Git, with a placeholder `.env.example` committed instead. Row Level Security controls who can access the table.
-- **Git and collaboration:** pulling a teammate's change (the pagination feature), and pushing through GitHub Desktop when HTTPS authentication from the terminal didn't work.
+**Web scraping with requests and BeautifulSoup**
+Scraping takes two steps. `requests` downloads a page as raw HTML, and BeautifulSoup lets you search that HTML for the parts you need, for example every `<article class="product_pod">` (one per book) and then the title, price and rating inside it. I learned to open the website's HTML in the browser first, find where the data sits, and then tell the code exactly where to look.
 
-**Challenges and how I approached them:**
+**The "Â£" price bug**
+- **Challenge:** The first prices came out garbled as "Â£51.77" instead of "£51.77", which also broke turning them into numbers.
+- **How we approached it:** The website sends its text as UTF-8 but doesn't say so, so `requests` guessed the wrong encoding. Setting `response.encoding = "utf-8"` before reading the page fixed it.
+- **What I learned:** Text on the internet is sent in an encoding, and strange characters like "Â" are a typical sign that it was read with the wrong one.
 
-1. **Broken currency sign.** The first prices came out as `Â£51.77`. The site sends UTF-8 but doesn't declare it, so `requests` guessed the wrong encoding. Setting `response.encoding = "utf-8"` fixed it.
-2. **Writing to a protected table.** With Row Level Security enabled, the public key can't write to the table. Instead of opening the table to everyone, I used the secret key, which is only stored locally in `.env`.
-3. **Duplicates on re-runs.** A plain insert would add 1,000 new rows on every run. Making `product_url` unique and switching to an upsert solved it, and re-running confirmed the count stays at 1,000.
-4. **Credentials shared by mistake.** During setup an API key and a GitHub token were pasted into a chat. They never reached the repository, but the lesson was to type secrets only into the terminal or the password manager and to rotate a key once it has been exposed (see [AUDIT.md](AUDIT.md)).
+**Storing the data in Supabase**
+Supabase is a hosted PostgreSQL database with a dashboard in the browser. We created the `books` table by running the SQL in `schema.sql` in the SQL Editor, then connected from Python with the `supabase` library to save and read rows. I learned how a table is designed (columns, types, a unique column), and that the database is separate from the code: the scraper fills it, and the web page is built from it.
+
+**Keeping the secret key safe**
+- **Challenge:** The script needs a secret key to write to the database, but that key must never end up on GitHub, especially once the repository is public.
+- **How we approached it:** The key is stored in a local `.env` file that is listed in `.gitignore`, so Git ignores it. The repository only contains `.env.example` with placeholder values. `setup_supabase.py` asks for the key with hidden input and writes the `.env` file for you.
+- **What I learned:** Secrets belong in configuration files outside of Git, not in the code. The publication audit confirmed that no key was ever committed.
 
 ## Limitations and assistance
 
@@ -197,7 +203,7 @@ Then open `index.html`.
 ### Assistance
 
 - **AI tools:** [Claude Code](https://claude.com/claude-code) (Anthropic's AI coding assistant) was used throughout. It helped write the scraper, the Supabase integration, the setup script, the catalogue page and this documentation. It also ran the publication audit. I reviewed, ran and tested the results myself, and I can explain how each part works.
-- **Teammate:** pagination across all 50 pages (`scrape_books()` in `scraper.py`) was contributed by a teammate (`yannik-isw`).
+- **Team:** this was a group project with `maxxeickhoff-eng` and `yannik-isw`. The commit history shows who made which change. For example, pagination across all 50 pages (`scrape_books()` in `scraper.py`) was contributed by `yannik-isw`.
 - **Libraries:** the code relies on these libraries, with the official documentation used for each:
   - [requests](https://requests.readthedocs.io)
   - [Beautiful Soup](https://www.crummy.com/software/BeautifulSoup/bs4/doc/)
