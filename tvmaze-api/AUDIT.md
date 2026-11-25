@@ -1,56 +1,63 @@
-# Publication audit
+# Publication audit: TVmaze API (TV Episodes)
 
-## What was checked
+This file records the publication audit for this project: what was checked, what was found, what was fixed and what remains open. It contains no secret values or personal details.
 
-- **Tool:** Claude Code (Anthropic, model Claude Opus 5.5). Each audit ran in a fresh assistant session started in this project's folder, using the same fixed audit prompt.
-- **Scope:** all project files, Git status, tracked files and the full Git history. The audit looked for secrets and personal data, files that should be excluded, `.gitignore` rules, missing dependencies or setup instructions, and README coverage (purpose, data collection, persistence, user interaction, setup, learning, limitations).
-- **Rounds:** two.
-  - Round 1, 19 November 2026, before any changes.
-  - Round 2, 19 November 2026, after the fixes.
-- The auditor was told not to print secret values, change files, run project code, commit or push.
-- In addition, the app was opened in Chrome for the screenshots. A real search and a show page loaded without errors.
+## How the audit was done
 
-## Round 1 findings
+- **Tool:** Claude Code (Anthropic's AI coding assistant, model Claude Opus 5.5). Each audit ran in a fresh assistant session started in this project's root folder, using the audit prompt from the course submission guidelines, unchanged.
+- **Rules given to the auditor:** do not print secret values, change files, run project code, commit or push.
+- **Scope:** all project files, Git status, tracked files, the full Git history of this folder, commit author and committer metadata, and image metadata. The audit checked for:
+  - secrets and personal data
+  - files that should be excluded
+  - `.gitignore` rules
+  - missing dependencies or setup instructions
+  - README coverage of purpose, data collection, persistence, user interaction, setup, learning and limitations
+- **I reviewed every finding myself** and decided which ones needed action, as recorded below.
 
-| # | Finding | Decision | Reason |
-|---|---|---|---|
-| 1 | Secrets or credentials | No action needed | None found in the files or the history. The TVmaze API needs no key. |
-| 2 | README was only a title | Action needed | All required sections were missing. |
-| 3 | No `LICENSE` file | Action needed | Without one, nobody may legally reuse the code. |
-| 4 | No credit to TVmaze | Action needed | TVmaze data is licensed CC BY-SA and asks for a credit link. |
-| 5 | A team member's personal email address in the commit history | No action needed | Rewriting a shared repository's history would force the team to re-download it. Left as is unless the team member asks for a change. |
-| 6 | No `.gitignore` | Action needed | It prevents macOS and editor files from being committed by accident. |
-| 7 | `start.command` only works on macOS | Action needed | The README now explains how to start the app on any system. |
-| 8 | Repository name (`API`) differs from the folder name | No action needed | The name belongs to the repository owner, and all README links are relative, so they work either way. |
-| 9 | No screenshot in the README | Action needed | The assignment requires a screenshot or demo. |
+| Round | Date | Repository |
+|---|---|---|
+| Earlier round 1 and 2 | 19 November 2026 | The team's original group repository |
+| Round 1 | 25 November 2026 | This repository (`data-projects`), after the project was moved in |
+| Round 2 | 25 November 2026 | This repository, after the fixes |
+
+## Earlier audits (19 November 2026)
+
+The first two rounds ran on the team's group repository. They found and fixed these issues:
+
+- the README contained only a title
+- no `LICENSE` and no `.gitignore`
+- no credit to TVmaze, whose data is licensed CC BY-SA
+- the macOS-only launcher was the only way to start the app described
+- no screenshot
+
+No secrets were found. A team member's personal email address in the commit history was left unchanged at the time, because it was a shared repository.
+
+## Round 1 findings (25 November 2026)
+
+| # | Finding | Type | Decision | Reason |
+|---|---|---|---|---|
+| 1 | Secrets, tokens or keys in the files or history | Confirmed OK | No action | None found. The TVmaze API needs no key. |
+| 2 | `AUDIT.md` was out of date: it still described a personal email address in the history and the old repository name | Confirmed | **Fixed** | Rewritten (this file). When the project was moved into this repository, the history was rewritten so every commit uses a GitHub noreply address. |
+| 3 | A team member is credited as an author but has no commits in this project | Possible concern | No action | All three of us worked on the project as a team. Not every contribution was a commit. |
+| 4 | The screenshots show TV show posters and TVmaze summaries | Possible concern | No action | They contain no personal data. The README says posters belong to their rights holders and credits TVmaze. |
+| 5 | A ZIP download may drop the executable setting of `start.command` | Possible concern | No action | The README also explains how to open `index.html` directly, which always works. |
+| 6 | Code safety | Confirmed OK | No action | Show summaries are cleaned to plain text, there is no `innerHTML`, search input is URL-encoded and external links use `rel="noopener"`. |
 
 ## Fixes made
 
 Each fix is its own commit:
 
-- Added an MIT `LICENSE`.
-- Added a `.gitignore`.
-- Added a "Data provided by TVmaze" credit with a licence link to the page footer.
-- Added two screenshots (`docs/`).
-- Wrote the README with all the required sections, then added the Learning section.
-- After round 2: named the Claude models accurately, added a note that posters belong to their rights holders, and made the authors in `LICENSE` match the README.
+- Rewrote this `AUDIT.md` for the combined repository.
+- Replaced a team member's personal email address in the commit history with their GitHub noreply address, before the history was added to this repository.
+- Updated the README setup step to point to the project folder.
 
-## Round 2 results
+## Round 2 results (25 November 2026)
 
-- **Secrets:** none found in the files or the full history.
-- **README:** covers all required sections, and its claims match the code.
-- **Confirmed issues, fixed:**
-  - The README referred to `AUDIT.md`, which did not exist yet. This file resolves it.
-  - `LICENSE` and README listed different authors. Now fixed.
-  - The README named only one of the two Claude models used. Now fixed.
-- **Possible concerns, no action:**
-  - The team member's email address in the history (see finding 5).
-  - Posters in the screenshots belong to their rights holders. This is noted in the README.
-  - A ZIP download may lose the "executable" setting of `start.command`. The README also explains opening `index.html` directly, which always works.
+Pending: round 2 runs after the fixes above.
 
 ## Remaining limitations
 
-- The audit is pattern-based and manual. Finding no issues does not prove the project is completely safe.
-- The auditor did not run the app. It was tested by hand in Chrome instead.
-- TVmaze's current terms were not re-checked online during the audit.
-- Settings on GitHub itself (visibility, forks) are outside the audit and were checked separately when publishing.
+- The audit is pattern-based. Finding no issues does not prove the project is completely safe.
+- The auditor did not run the app. I tested it by hand in Chrome when taking the screenshots.
+- TVmaze's current terms and rate limits were not re-checked online during the audit.
+- Settings on GitHub itself, such as visibility and forks, are outside the audit. They were checked separately when publishing.
