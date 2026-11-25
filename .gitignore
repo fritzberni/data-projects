@@ -1,0 +1,4 @@
+# macOS and editors (each project folder has its own, more specific .gitignore)
+.DS_Store
+.vscode/
+.idea/
