@@ -1,104 +1,81 @@
-# Publication Audit — Books to Scrape
+# Publication audit: Books to Scrape
 
-This file records the publication audit for this project:
+This file records the publication audit for this project: what was checked, what was found, what was fixed and what remains open. It contains no secret values, keys or personal details.
 
-- what was checked
-- what was found
-- which findings needed action
-- what was fixed
-- what remains open
+## How the audit was done
 
-It is sanitized: no secret values, keys or personal contact details appear here.
+- **Tool:** Claude Code (Anthropic's AI coding assistant, model Claude Opus 5.5). Each audit ran in a fresh assistant session started in this project's root folder, using the audit prompt from the course submission guidelines, unchanged.
+- **Rules given to the auditor:** do not print secret values, change files, run project code, commit or push.
+- **Scope:** all project files, Git status (including ignored files), tracked files, the full Git history, commit author and committer metadata, and image metadata. The audit checked for:
+  - secrets and personal data
+  - files that should be excluded
+  - `.gitignore` rules
+  - missing dependencies or setup instructions
+  - README coverage of purpose, data collection, persistence, user interaction, setup, learning and limitations
+- **Secret scan:** pattern searches over every file and every commit, covering:
+  - Supabase keys and project URLs
+  - JWTs, GitHub tokens, private keys and other API keys
+  - database connection strings
+  - email addresses and local user paths
 
-| | |
-|---|---|
-| Tool | Claude Code (AI coding assistant), run from the project root folder |
-| Prompt | The audit prompt from the course submission guidelines (unchanged) |
-| Audit 1 | 2026-11-19, read-only (no files changed, no code run) |
-| Fixes | 2026-11-19, after reviewing the findings |
-| Audit 2 | 2026-11-19, the same checks repeated after the fixes |
+  The scan reported counts and file names only, never values.
+- **I reviewed every finding myself** and decided which ones needed action, as recorded below.
 
-## What was checked
+| Round | Date | Repository |
+|---|---|---|
+| Earlier rounds | 19 November 2026 | The team's original group repository |
+| Round 1 | 25 November 2026 | This repository (`data-projects`), after the project was moved in |
+| Round 2 | 25 November 2026 | This repository, after the fixes |
 
-| Area | How |
-|---|---|
-| Git status | `git status --ignored`, which shows tracked, untracked and ignored files |
-| Tracked files | All tracked files listed with their sizes and reviewed |
-| Secrets in files | Pattern scan of every tracked file. Patterns covered: Supabase keys, GitHub tokens, JWTs, private keys, the Supabase project URL, email addresses, local user paths, and words like "password", "token" and "api key". The scan printed file names only, never values. |
-| Secrets in history | The same pattern scan over **every commit** (`git grep` over `git rev-list --all`) |
-| Personal data | Commit author and committer metadata (`git log`), file contents, screenshot metadata |
-| Exclusions | `git check-ignore` run against typical local files: `.env` variants, virtual environments, editor folders, caches, logs |
-| Configuration | Whether `.env.example` exists and contains only placeholders; permissions of the local `.env` |
-| Dependencies | `requirements.txt` present and pinned; Python version documented |
-| Generated files | Whether generated output (`index.html`) is tracked, and whether that is intended |
-| External resources | Hosts that the HTML page loads content from |
-| README | Checked against the required sections: purpose, data collection, persistence, user interaction, setup, learning, limitations and assistance |
+## Earlier audits (19 November 2026)
 
-## Audit 1: findings and decisions
+Audits of the team's group repository found and fixed these issues:
 
-"Confirmed" means the issue was verified in the files or the history. "Possible concern" means it depends on context or a judgement call.
+- the README was missing sections
+- `.gitignore` was minimal
+- no Python version was stated
+- `.env` was written with default file permissions
+- contributors' personal email addresses were in the commit history (rewritten to GitHub noreply addresses)
 
-| # | Finding | Type | Action needed? | Decision |
+Two bugs on the overview page were also found and fixed in my own copy:
+
+- books without a star rating
+- search highlighting garbling text
+
+No secret was ever committed.
+
+## Round 1 findings (25 November 2026)
+
+| # | Finding | Type | Decision | Reason |
 |---|---|---|---|---|
-| 1 | No secrets in tracked files or in the history. `.env` and `.venv/` are ignored, and `.env` was never committed. | Confirmed (OK) | No | — |
-| 2 | A Supabase secret key and a GitHub access token were pasted into an AI chat session during setup. They are not in the repository. | Confirmed (outside the repo) | **Yes** | Rotate both (see "Remaining items") |
-| 3 | The commit metadata contains the personal email addresses of both contributors, and they become public with the repo. | Confirmed | **Yes** | Fixed: the history was rewritten to GitHub `noreply` addresses, with both contributors agreeing |
-| 4 | The README is missing the **Learning** and **Limitations and assistance** sections, explains data collection only briefly, and has no screenshot. | Confirmed | **Yes** | Fixed |
-| 5 | `.gitignore` misses common cases: `.env.local`/`.env.*`, `venv/`, `env/`, `.vscode/`, `.idea/`, `*.log`, `.pytest_cache/`. | Confirmed | **Yes** | Fixed |
-| 6 | The README doesn't state the minimum Python version. The `supabase` package needs 3.9 or newer. | Confirmed | **Yes** | Fixed |
-| 7 | The README says GitHub Pages is free, which is only true for public repositories. | Confirmed | Yes | Fixed: the claim was removed |
-| 8 | `setup_supabase.py` writes `.env` with default permissions, so other local users can read it. It also writes to the current folder instead of the project folder. | Confirmed (minor) | Yes | Fixed |
-| 9 | `index.html` is a generated file (about 320 KB) but is tracked. | Possible concern | No | **Kept on purpose.** It is the project's interface and lets graders view the result without a Supabase account. It is documented as generated in the README. |
-| 10 | The page loads fonts from Google Fonts, so visitors' IP addresses are sent to Google. | Possible concern | No | **Accepted** and documented under Limitations. The page is opened locally; self-hosting the fonts would be the fix if it were deployed publicly. |
-| 11 | The scraper sends 50 requests with no pause and the default User-Agent. | Possible concern | No | **Accepted**, because the target is a sandbox site built for scraping practice. Documented under Limitations. |
-| 12 | There is no `LICENSE` file. | Possible concern | No (not required) | Left open; see "Remaining items" |
-| 13 | There are no automated tests; `test_connection.py` is a manual check. | Possible concern | No | Documented under Limitations |
+| 1 | Secrets in the files or any of the commits | Confirmed OK | No action | None found. `.env` was never committed, and `.env.example` holds placeholders only. Every commit uses a GitHub noreply address. |
+| 2 | A team member's earlier audit recorded that a database key and a GitHub token were exposed **outside** Git during setup | Confirmed (outside the repository) | **Action by the key owner** | The values were never in this repository. Exposed credentials must be rotated or revoked by their owner. I asked the team member to confirm this. |
+| 3 | `AUDIT.md` was out of date for this repository. It said there was no `LICENSE` and listed steps for the old group repository. | Confirmed | **Fixed** | Rewritten (this file). |
+| 4 | The original group repository could still contain personal email addresses | Possible concern | No action | That repository is private and is not part of this submission. Its history was already rewritten to noreply addresses. |
+| 5 | `.gitignore` could also cover tool caches and build output | Optional | **Fixed** | Added `.mypy_cache/`, `.ruff_cache/`, `.coverage`, `build/`, `dist/`, `*.egg-info/`, `.ipynb_checkpoints/` and `supabase/.temp/`. |
+| 6 | `setup_supabase.py` writes `.env` a moment before restricting it to its owner, and overwrites an existing `.env` without asking | Minor | No action | The gap lasts a fraction of a second on a personal computer. The script is meant to (re)create the file. |
+| 7 | The generated `index.html` (about 320 KB) is tracked | Possible concern | No action | Deliberate: graders can open the result without a database. This is documented in the README. |
+| 8 | The page loads Google Fonts and the cover images from books.toscrape.com | Possible concern | No action | Normal for a demo page. Documented under Limitations. |
 
 ## Fixes made
 
-| Finding | Fix | File |
-|---|---|---|
-| 4 | README rewritten with all required sections, an explanation of how the scraper works, a pipeline diagram and a screenshot | `README.md`, `docs/screenshot.png` |
-| 5 | Added `.env.*` (keeping `!.env.example`), `venv/`, `env/`, `.vscode/`, `.idea/`, `*.log`, `.pytest_cache/` | `.gitignore` |
-| 6 | Added "Python 3.9 or newer" to Setup | `README.md` |
-| 7 | Removed the GitHub Pages claim | `README.md` |
-| 8 | `.env` is now written to the project folder and set to owner-only access (`chmod 600`); the existing local `.env` was changed the same way | `setup_supabase.py` |
-| 3 | The repository is configured to commit with the GitHub `noreply` address. All existing commits were rewritten (`git filter-branch --env-filter`) so that author and committer emails use each contributor's `noreply` address. A backup was taken first, and the rewrite was checked to leave every file unchanged. | Git history, `.git/config` |
+Each fix is its own commit:
 
-## Audit 2: re-check after fixes
+- Added an MIT `LICENSE`.
+- Fixed the overview page for books without a star rating.
+- Fixed search highlighting garbling text, for example a search for "amp".
+- Replaced the Learning section with my own reflection, and pointed the setup steps to this repository.
+- Extended `.gitignore` with tool caches and build output.
+- Rewrote this `AUDIT.md` for the combined repository.
 
-The same checks were repeated on every file that would be published, and on the full history.
+## Round 2 results (25 November 2026)
 
-| Check | Result |
-|---|---|
-| Secret patterns in files that would be published | None found |
-| Secret patterns in all commits | None found |
-| Email addresses or local user paths in files | None found |
-| Personal email addresses in commit metadata | None. All commits use GitHub `noreply` addresses. |
-| `.env`, `.env.local`, `.env.production` | Ignored |
-| `.env.example` | Tracked (placeholders only) |
-| `.venv/`, `venv/`, `env/`, `__pycache__/`, `.pytest_cache/`, `.vscode/`, `.idea/`, `*.log`, `.DS_Store` | Ignored |
-| Local `.env` permissions | Owner-only (`-rw-------`) |
-| Screenshot metadata | Only the basic image chunks (`IHDR`, `IDAT`, `IEND`); no author, path or location data |
-| README sections | Purpose, Data collection, Data persistence, User interaction, Setup, Learning, Limitations and assistance: all present |
+Pending: round 2 runs after the fixes above.
 
-## Remaining items
+## Remaining limitations
 
-Done before publishing:
-
-- [ ] **Rotate the Supabase secret key** under Project Settings → API Keys, then run `python setup_supabase.py` with the new key (finding 2).
-- [ ] **Revoke the exposed GitHub token** on GitHub under Settings → Developer settings → Tokens (finding 2).
-- [x] **Commit emails** (finding 3): the history was rewritten to `noreply` addresses.
-- [ ] **Force-push the rewritten history** to GitHub. The teammate then re-clones the repository. Both contributors enable *Keep my email addresses private* under GitHub → Settings → Emails.
-- [ ] **Make the repository public** and check that it opens while logged out of GitHub (required by the submission guidelines).
-- [ ] Optional: add a `LICENSE` (finding 12).
-
-## What could not be verified
-
-- **The state of the repository on GitHub:** at the time of the audit it was private, so only the local clone was audited. Other branches, releases, issues, GitHub Actions secrets or wiki pages on GitHub were not checked.
-- **Whether the exposed credentials have been rotated:** this has to be confirmed in the Supabase and GitHub dashboards.
-- **The live Supabase database:** only `schema.sql` and the code were checked, not policies or tables created later in the dashboard.
-- **Secrets in formats** that the pattern scan doesn't cover.
-- **The terms of use** of books.toscrape.com, and whether its cover images may be reused.
-
-Finding no issues in an automated scan does not prove the project is safe. The repository should be reviewed once more on github.com after it is made public.
+- The audit is pattern-based. Finding no issues does not prove the project is completely safe.
+- The auditor did not run the scraper or connect to Supabase. Whether Row Level Security is active in the live database was not checked, only `schema.sql`.
+- Whether the credentials mentioned in finding 2 have been rotated cannot be checked from the repository.
+- Whether the pinned package versions install on every Python version was not tested by the auditor.
+- Settings on GitHub itself, such as visibility and forks, are outside the audit. They were checked separately when publishing.
