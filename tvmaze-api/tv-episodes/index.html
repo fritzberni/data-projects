@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TV Episodes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>TV Episodes</h1>
+    <p class="tagline">Search shows or actors, then track what you've watched.</p>
+    <div class="searchbar">
+      <select id="mode" aria-label="Search for">
+        <option value="shows">Shows</option>
+        <option value="people">Actors</option>
+      </select>
+      <input id="search" type="search" placeholder="Type a show name and press Enter" autofocus>
+    </div>
+    <p id="status" role="status"></p>
+    <ul id="matches"></ul>
+    <article id="show" hidden></article>
+  </main>
+  <footer class="credit">
+    TV data and images provided by <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a>
+    (<a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>).
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
