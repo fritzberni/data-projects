@@ -321,10 +321,10 @@
   };
 
   function highlight(title) {
-    const safe = esc(title);
-    if (!state.q) return safe;
+    // Match on the plain title, then escape each piece, so a search like "amp" can't break "&amp;"
+    if (!state.q) return esc(title);
     const re = new RegExp("(" + state.q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig");
-    return safe.replace(re, "<mark>$1</mark>");
+    return title.split(re).map((part, i) => (i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part))).join("");
   }
 
   function card(b) {
