@@ -154,6 +154,8 @@ The script asks for both values; the key stays hidden while you paste it. It wri
 
 You can also copy `.env.example` to `.env` and fill it in by hand. **Never commit `.env`.** It is listed in `.gitignore`.
 
+**Keep the secret key out of web pages.** It bypasses Row Level Security and can read and change the whole database, so only use it in local scripts like these, never in browser code such as `index.html`.
+
 ### 4. Run
 
 ```bash
