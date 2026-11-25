@@ -54,7 +54,7 @@ The page also has a dark mode that follows your system setting.
 You need a modern web browser (Chrome, Edge, Firefox or Safari) and an internet connection. Nothing needs to be installed, and no API key or configuration file is needed.
 
 1. Download this repository (green **Code** button → **Download ZIP**, then unzip it) or clone it with Git.
-2. Open the app:
+2. Open the app from inside the `tvmaze-api` folder:
    - **Any computer:** open `tv-episodes/index.html` in your browser, for example by double-clicking it.
    - **Mac shortcut:** double-click `tv-episodes/start.command`. The first time, macOS may block it. Right-click it, choose **Open**, then **Open** again.
    - **Optional, as a local website:** in a terminal, run `python3 -m http.server 8000` inside `tv-episodes/`, then go to `http://localhost:8000`.

@@ -42,7 +42,7 @@ You need Google Chrome (or another Chromium browser such as Edge or Brave) with 
 1. Download this repository (green **Code** button → **Download ZIP**, then unzip it) or clone it with Git.
 2. Open Chrome and go to `chrome://extensions`.
 3. Turn on **Developer mode** (switch in the top right).
-4. Click **Load unpacked** and select the folder that contains `manifest.json`.
+4. Click **Load unpacked** and select the `momentum-dash` folder (the one that contains `manifest.json`).
 5. Open a new tab. If Chrome asks whether to keep the changed new tab page, choose **Keep it**.
 
 Nothing needs to be installed and no configuration file is needed.
