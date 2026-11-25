@@ -18,3 +18,13 @@ __pycache__/
 
 # Logs
 *.log
+
+# Tool caches and build output
+.mypy_cache/
+.ruff_cache/
+.coverage
+build/
+dist/
+.ipynb_checkpoints/
+supabase/.temp/
+*.egg-info/
