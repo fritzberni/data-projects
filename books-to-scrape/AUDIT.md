@@ -70,7 +70,20 @@ Each fix is its own commit:
 
 ## Round 2 results (25 November 2026)
 
-Pending: round 2 runs after the fixes above.
+- **Secrets and personal data:** none found in the 16 tracked files or in any of this folder's commits. No `.env` was ever committed, and every commit uses a GitHub noreply address.
+- **Fixes confirmed:**
+  - the page bug fixes are present in both `templates/page.html` and `index.html`
+  - `.gitignore` covers `.env`, virtual environments, caches and editor files
+  - the `LICENSE` is present
+- **Confirmed issues, fixed:**
+  - A duplicate branch file created by iCloud sync inside the repository's local `.git` folder. It was local-only and contained no data. Deleted.
+  - This section was still marked "pending". It is now filled in.
+  - The README now warns that the secret key must never be used in browser code.
+- **Still open:** confirmation that the credentials in finding 2 were rotated by their owner.
+- **Optional ideas, not done:**
+  - a pause and a custom User-Agent in the scraper (listed as a limitation)
+  - a `pyproject.toml` stating the Python version
+  - creating `.env` with private permissions from the start
 
 ## Remaining limitations
 
