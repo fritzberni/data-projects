@@ -276,7 +276,7 @@
   const $ = (id) => document.getElementById(id);
   const gbp = (n) => "£" + n.toFixed(2);
   const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const stars = (r) => "<b>" + "★".repeat(r) + "</b>" + "★".repeat(5 - r);
+  const stars = (r) => { r = r || 0; return "<b>" + "★".repeat(r) + "</b>" + "★".repeat(5 - r); };
 
   const prices = BOOKS.map((b) => b.price);
   const priceMax = Math.ceil(Math.max(...prices));
@@ -307,7 +307,7 @@
   // Rating chips, counting only books that match the current search and price
   function renderChips(base = BOOKS) {
     const counts = [0, 0, 0, 0, 0, 0];
-    base.forEach((b) => counts[b.rating]++);
+    base.forEach((b) => { if (b.rating) counts[b.rating]++; }); // books without a rating only count under "All"
     const opts = [[0, "All ratings", base.length], [5, "5", counts[5]], [4, "4", counts[4]], [3, "3", counts[3]], [2, "2", counts[2]], [1, "1", counts[1]]];
     $("chips").innerHTML = opts.map(([v, label, n]) =>
       `<button class="chip" data-r="${v}" aria-pressed="${state.rating === v}">${v ? `<span class="s">★</span>` : ""}${label} <span class="n">${n}</span></button>`
@@ -331,7 +331,7 @@
     return `<a class="card" href="${esc(b.product_url)}" target="_blank" rel="noopener">
       <div class="cover"><img src="${esc(b.image_url)}" alt="" loading="lazy"><span class="price-tag">${gbp(b.price)}</span></div>
       <div class="body">
-        <div class="stars" aria-label="${b.rating} out of 5 stars">${stars(b.rating)}</div>
+        <div class="stars" aria-label="${b.rating ? b.rating + " out of 5 stars" : "No rating"}">${stars(b.rating)}</div>
         <div class="title">${highlight(b.title)}</div>
         <div class="stock"><span class="dot ${b.in_stock ? "" : "out"}"></span>${b.in_stock ? "In stock" : "Out of stock"}</div>
       </div>
@@ -342,7 +342,7 @@
     "title": (a, b) => a.title.localeCompare(b.title),
     "price-asc": (a, b) => a.price - b.price,
     "price-desc": (a, b) => b.price - a.price,
-    "rating": (a, b) => b.rating - a.rating || a.price - b.price,
+    "rating": (a, b) => (b.rating || 0) - (a.rating || 0) || a.price - b.price,
   };
 
   function apply() {
@@ -354,7 +354,8 @@
     const n = filtered.length;
     $("s-count").textContent = n.toLocaleString("en");
     $("s-price").textContent = n ? gbp(filtered.reduce((s, b) => s + b.price, 0) / n) : "–";
-    $("s-rating").textContent = n ? (filtered.reduce((s, b) => s + b.rating, 0) / n).toFixed(1) + " ★" : "–";
+    const rated = filtered.filter((b) => b.rating);
+    $("s-rating").textContent = rated.length ? (rated.reduce((s, b) => s + b.rating, 0) / rated.length).toFixed(1) + " ★" : "–";
     $("s-min").textContent = n ? gbp(Math.min(...filtered.map((b) => b.price))) : "–";
     $("result-text").textContent = n === BOOKS.length ? "All books" : `${n.toLocaleString("en")} ${n === 1 ? "match" : "matches"}`;
     $("reset").hidden = !(state.q || state.rating || state.max < priceMax);
