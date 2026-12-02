@@ -31,6 +31,18 @@ data-projects/
 └── tvmaze-api/          Project 3: TVmaze API web app
 ```
 
+## What I learned across the projects
+
+Each project's README has its own Learning section. Two lessons apply to all three:
+
+**Reading the requirements before starting the work**
+- **Challenge:** We first prepared our three group repositories for submission. Only later did I realise that each of us had to submit the projects individually, in our own repository, so I had to restructure everything into this repository.
+- **What I learned:** Read the submission guidelines completely at the start, and clarify unclear points, such as group or individual submission, before doing the work. It saves a lot of rework.
+
+**Giving an AI assistant clear instructions**
+- **Challenge:** When my instructions to the AI assistant were vague, for example "the document I uploaded" without saying which one, or a message I sent before finishing it, the assistant had to guess or ask back, which cost time.
+- **What I learned:** An AI assistant works much better with clear and complete instructions: which file, what the goal is, and what "done" looks like. Working with AI is a communication skill, not only a technical one.
+
 ## About this repository
 
 - **Projects 2 and 3 were group projects**, with `maxxeickhoff-eng` and `yannik-isw`. I brought them into this repository together with their full commit history, so every commit still shows who made it. Project 1 is my own.
