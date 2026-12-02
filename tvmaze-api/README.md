@@ -72,10 +72,10 @@ docs/             Screenshots for this README
 
 ## Learning
 
-**Working with Claude Code and Git**
-- **Challenge:** At the start I built the projects by chatting with Claude in the browser and copying code back and forth into files by hand. This was slow, and it was hard to keep my files and our shared GitHub repository up to date.
-- **How I approached it:** I set up Claude Code in my terminal and logged into GitHub from the command line. That let the assistant work directly in the project folder, and I could commit and push changes from the same place instead of uploading files manually.
-- **What I learned:** How I work with the tools matters as much as the code. Working inside the actual project folder with Git made it much easier to see the whole project, track what changed, and run checks like the publication audit for this assignment.
+**Thinking about privacy before going public**
+- **Challenge:** I assumed that publishing a project only means publishing the code. The audit showed that every Git commit also stores the author's email address, and a teammate's personal address was in this project's history. In my Stillwater project, my own first name was even the default greeting shown to every user.
+- **How I approached it:** Before adding this project to my public repository, the history was rewritten so that every commit uses a private GitHub "noreply" address instead of a personal one. I also set my own Git to use the noreply address from now on.
+- **What I learned:** "Public" means the whole history and its metadata, not just the current files. It is worth checking what personal data is stored before publishing, because once something is public it can't be fully taken back.
 
 **Sending several API requests at the same time**
 Opening a show needs three pieces of data: the show details, the cast and the episode list. None of these requests depends on the others, so the app sends all three at once with `Promise.all` and waits until all have arrived. I learned that this makes the page load noticeably faster than asking for them one after another.
