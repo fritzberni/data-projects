@@ -166,10 +166,10 @@ Then open `index.html`.
 
 ## Learning
 
-**Working with Claude Code and Git**
-- **Challenge:** At the start I built the projects by chatting with Claude in the browser and copying code back and forth into files by hand. This was slow, and it was hard to keep my files and our shared GitHub repository up to date.
-- **How I approached it:** I set up Claude Code in my terminal and logged into GitHub from the command line. That let the assistant work directly in the project folder, and I could commit and push changes from the same place instead of uploading files manually.
-- **What I learned:** How I work with the tools matters as much as the code. Working inside the actual project folder with Git made it much easier to see the whole project, track what changed and who changed it, and run checks like the publication audit for this assignment.
+**Coordinating changes in a team repository**
+- **Challenge:** While we prepared the shared repository for submission, a teammate and I changed it at the same time. He rewrote the Git history to replace personal email addresses, while I was adding fixes on my side. When I tried to push, Git rejected it because our two histories no longer matched.
+- **How I approached it:** Instead of forcing my version over his, I stopped, compared the two versions, and rebuilt my changes (the licence and two bug fixes) as small commits on top of his version.
+- **What I learned:** Git protects you from overwriting other people's work, but it can't replace talking to each other. A short message in our group chat about who changes what, and when, would have avoided the conflict.
 
 **Web scraping with requests and BeautifulSoup**
 Scraping takes two steps. `requests` downloads a page as raw HTML, and BeautifulSoup lets you search that HTML for the parts you need, for example every `<article class="product_pod">` (one per book) and then the title, price and rating inside it. I learned to open the website's HTML in the browser first, find where the data sits, and then tell the code exactly where to look.
