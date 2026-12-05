@@ -49,7 +49,7 @@ No secret was ever committed.
 | # | Finding | Type | Decision | Reason |
 |---|---|---|---|---|
 | 1 | Secrets in the files or any of the commits | Confirmed OK | No action | None found. `.env` was never committed, and `.env.example` holds placeholders only. Every commit uses a GitHub noreply address. |
-| 2 | A team member's earlier audit recorded that a database key and a GitHub token were exposed **outside** Git during setup | Confirmed (outside the repository) | **Action by the key owner** | The values were never in this repository. Exposed credentials must be rotated or revoked by their owner. I asked the team member to confirm this. |
+| 2 | A team member's earlier audit recorded that a database key and a GitHub token were exposed **outside** Git during setup | Confirmed (outside the repository) | **Done by the key owner** | The values were never in this repository. Exposed credentials must be rotated or revoked by their owner. I asked the team member to do this, and on 5 December 2026 they confirmed that the credentials were rotated. |
 | 3 | `AUDIT.md` was out of date for this repository. It said there was no `LICENSE` and listed steps for the old group repository. | Confirmed | **Fixed** | Rewritten (this file). |
 | 4 | The original group repository could still contain personal email addresses | Possible concern | No action | That repository is private and is not part of this submission. Its history was already rewritten to noreply addresses. |
 | 5 | `.gitignore` could also cover tool caches and build output | Optional | **Fixed** | Added `.mypy_cache/`, `.ruff_cache/`, `.coverage`, `build/`, `dist/`, `*.egg-info/`, `.ipynb_checkpoints/` and `supabase/.temp/`. |
@@ -79,7 +79,7 @@ Each fix is its own commit:
   - A duplicate branch file created by iCloud sync inside the repository's local `.git` folder. It was local-only and contained no data. Deleted.
   - This section was still marked "pending". It is now filled in.
   - The README now warns that the secret key must never be used in browser code.
-- **Still open:** confirmation that the credentials in finding 2 were rotated by their owner.
+- **Closed after round 2:** on 5 December 2026 the team member confirmed that the credentials in finding 2 were rotated.
 - **Optional ideas, not done:**
   - a pause and a custom User-Agent in the scraper (listed as a limitation)
   - a `pyproject.toml` stating the Python version
@@ -89,6 +89,6 @@ Each fix is its own commit:
 
 - The audit is pattern-based. Finding no issues does not prove the project is completely safe.
 - The auditor did not run the scraper or connect to Supabase. Whether Row Level Security is active in the live database was not checked, only `schema.sql`.
-- Whether the credentials mentioned in finding 2 have been rotated cannot be checked from the repository.
+- The rotation of the credentials in finding 2 is based on the team member's confirmation. It cannot be checked from the repository.
 - Whether the pinned package versions install on every Python version was not tested by the auditor.
 - Settings on GitHub itself, such as visibility and forks, are outside the audit. They were checked separately when publishing.
