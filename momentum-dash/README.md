@@ -10,7 +10,7 @@ Every time you open a new tab, Stillwater shows a clock, a greeting, your one ma
 
 ## Data collection
 
-Stillwater collects **no data**. It has no analytics, makes no network requests and sends nothing anywhere. The only data involved is what you type into it yourself (your name, your focus and your to-dos). The 35 quotes are stored in the extension itself, in `quotes.js`.
+**Not applicable.** Stillwater collects no data. It has no analytics, makes no network requests and sends nothing anywhere. The only data involved is what you type into it yourself (your name, your focus and your to-dos). The 35 quotes are stored in the extension itself, in `quotes.js`.
 
 ## Data persistence
 
