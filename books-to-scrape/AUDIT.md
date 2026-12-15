@@ -26,6 +26,7 @@ This file records the publication audit for this project: what was checked, what
 | Earlier rounds | 19 November 2026 | The team's original group repository |
 | Round 1 | 25 November 2026 | This repository (`data-projects`), after the project was moved in |
 | Round 2 | 25 November 2026 | This repository, after the fixes |
+| Round 3 | 15 December 2026 | This repository, final independent check before submission |
 
 ## Earlier audits (19 November 2026)
 
@@ -84,6 +85,23 @@ Each fix is its own commit:
   - a pause and a custom User-Agent in the scraper (listed as a limitation)
   - a `pyproject.toml` stating the Python version
   - creating `.env` with private permissions from the start
+
+## Round 3: final check (15 December 2026)
+
+A new assistant session, with no knowledge of the earlier rounds, ran the same audit prompt once more before submission.
+
+- **Confirmed issues:** none.
+- **Checked again:**
+  - no secrets in the 16 tracked files or any commit, and no `.env` was ever committed
+  - every commit uses a GitHub noreply address
+  - the generated `index.html` contains only public book data
+  - the screenshot shows only the catalogue page and contains no metadata
+- **Recommendations and my decisions:**
+  - Record this round in `AUDIT.md`: **done** (this section).
+  - Confirm that the old credentials from finding 2 are revoked, not only replaced: the team member confirmed the rotation on 5 December 2026. Checking it is up to the key owner.
+  - Teammates are named by their public GitHub usernames: no action. Both took part in preparing the project for publication.
+  - A Python version file, a pause between requests, private `.env` permissions from the start and automated tests: not done. These are optional, and the README lists them as limitations where relevant.
+- **Related change:** the README's Learning section now refers to my teammate neutrally.
 
 ## Remaining limitations
 
