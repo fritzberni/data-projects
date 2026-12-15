@@ -19,6 +19,7 @@ This file records the publication audit for this project: what was checked, what
 | Earlier round 1 and 2 | 19 November 2026 | The team's original group repository |
 | Round 1 | 25 November 2026 | This repository (`data-projects`), after the project was moved in |
 | Round 2 | 25 November 2026 | This repository, after the fixes |
+| Round 3 | 15 December 2026 | This repository, final independent check before submission |
 
 ## Earlier audits (19 November 2026)
 
@@ -61,6 +62,22 @@ Each fix is its own commit:
   - This section was still marked "pending". It is now filled in.
 - **Possible concerns, no action:** author credit and poster rights (see round 1).
 - **Optional ideas, not done:** a `<noscript>` message and a meta description in `index.html`.
+
+## Round 3: final check (15 December 2026)
+
+A new assistant session, with no knowledge of the earlier rounds, ran the same audit prompt once more before submission. It also covered the README's Learning section, which I rewrote after round 2.
+
+- **Confirmed issues:** none.
+- **Checked again:**
+  - no secrets in the files or any commit
+  - every commit uses a GitHub noreply address
+  - the screenshots show only the app and contain no metadata
+  - the README matches `app.js`
+- **Recommendations and my decisions:**
+  - Record this round in `AUDIT.md`: **done** (this section).
+  - The Learning section mentions that my first name was once a default value in another project: no action. It names no person and describes a problem that is already fixed.
+  - The Learning section uses both "we" and "I": no action. "We" describes what the team did, "I" what I learned.
+  - A `<noscript>` message and a meta description: not done (optional, as in round 2).
 
 ## Remaining limitations
 
