@@ -19,6 +19,7 @@ This file records the publication audit for this project: what was checked, what
 | Earlier round 1 and 2 | 19 November 2026 | The project's original standalone repository |
 | Round 1 | 25 November 2026 | This repository (`data-projects`), after the project was moved in |
 | Round 2 | 25 November 2026 | This repository, after the fixes |
+| Round 3 | 15 December 2026 | This repository, final independent check before submission |
 
 ## Earlier audits (19 November 2026)
 
@@ -61,6 +62,22 @@ Each fix is its own commit:
   - This section was still marked "pending". It is now filled in.
 - **Possible concerns, no action:** the product name "Momentum Dash" and quote attributions (see round 1). Old pre-rewrite commits in the local Git cache were cleared before publishing.
 - **Optional ideas, not done:** a minimum Chrome version in `manifest.json`, and a README note that clearing extension data deletes the saved data.
+
+## Round 3: final check (15 December 2026)
+
+A new assistant session, with no knowledge of the earlier rounds, ran the same audit prompt once more before submission.
+
+- **Confirmed issues:** none.
+- **Checked again:**
+  - no secrets in the files or any commit
+  - every commit uses a GitHub noreply address, and no first name appears in the history
+  - the icons and screenshot contain no metadata
+  - the README matches the code
+- **Recommendations and my decisions:**
+  - Record this round in `AUDIT.md`: **done** (this section).
+  - Add a minimum Chrome version to `manifest.json`: not done. The README already says a browser with Manifest V3 support is needed.
+  - The product name and quote attributions: no action, as decided in round 1.
+- **Related change:** the README's Data collection section now starts with "Not applicable", as the guidelines ask for sections that do not apply.
 
 ## Remaining limitations
 
