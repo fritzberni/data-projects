@@ -167,8 +167,8 @@ Then open `index.html`.
 ## Learning
 
 **Coordinating changes in a team repository**
-- **Challenge:** While we prepared the shared repository for submission, a teammate and I changed it at the same time. He rewrote the Git history to replace personal email addresses, while I was adding fixes on my side. When I tried to push, Git rejected it because our two histories no longer matched.
-- **How I approached it:** Instead of forcing my version over his, I stopped, compared the two versions, and rebuilt my changes (the licence and two bug fixes) as small commits on top of his version.
+- **Challenge:** While we prepared the shared repository for submission, a teammate and I changed it at the same time. My teammate rewrote the Git history to replace personal email addresses, while I was adding fixes on my side. When I tried to push, Git rejected it because our two histories no longer matched.
+- **How I approached it:** Instead of forcing my version over theirs, I stopped, compared the two versions, and rebuilt my changes (the licence and two bug fixes) as small commits on top of their version.
 - **What I learned:** Git protects you from overwriting other people's work, but it can't replace talking to each other. A short message in our group chat about who changes what, and when, would have avoided the conflict.
 
 **Web scraping with requests and BeautifulSoup**
